@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weatherly</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <nav class="navigation">
+        <button id="menu">☰</button>
+        <h1 id="name">Weatherly</h1>
+
+        <div class="location">
+            <i data-lucide="map-pin" id="location-icon"></i>
+            <p id="location">Kathmandu, Nepal</p>
+        </div>
+
+        <div class="search-container">
+            <button>
+                <i data-lucide="locate"></i>
+            </button>
+            <input type="text" placeholder="Search Location" id="search-bar">
+            <button id="search-button" onclick="location_search()">
+                <i data-lucide="search"></i>
+            </button>
+        </div>
+
+        <div class="light-icon">
+            <button><i data-lucide="sun" class="light"></i>Light</button>
+        </div>
+
+        <button id="notify"><i data-lucide="bell"></i></button>
+        <button id="settings"><i data-lucide="settings"></i></button>
+
+        <div class="divider"></div>
+
+        <div class="datetime">
+            <p class="day"></p>
+            <p id="time"></p>
+        </div>
+    </nav>
+    <main class="dashboard">
+
+        <div class="left-column">
+
+            <section class="current-weather">
+                <p id="heading">Kathmandu, Nepal</p>
+                <div class="weather-description">
+                    <p class="day"></p>
+                    <p id="feels-like"></p>
+                    <p id="sky-condition"></p>
+                </div>
+
+                <div class="weather-icon">
+                    <i data-lucide="cloud-sun" id="weather-icon"></i>
+                </div>
+            </section>
+
+            <section class="weather-details">
+                <div class="detail-card">
+                    Air Quality
+                    <p class="value" id="aqi"></p>
+                </div>
+
+                <div class="detail-card">
+                    Pressure
+                    <p class="value" id="pressure"></p>
+                </div>
+
+                <div class="detail-card">
+                    UV Index
+                    <p class="value" id="uv-index"></p>
+                </div>
+
+                <div class="detail-card">
+                    Wind
+                    <p class="value" id="wind"></p>
+                </div>
+
+                <div class="detail-card">
+                    Precipitation
+                    <p class="value" id="ppt"></p>
+                </div>
+
+                <div class="detail-card">
+                    Humidity
+                    <p class="value" id="humidity"></p>
+                </div>
+            </section>
+
+            <div id="sm-heading">
+                <div>SUN & MOON SUMMARY</div>
+            </div>
+
+            <section class="sun-moon-summary">
+                <div class="detail-card2" id="sunrise">
+                    <p>SUNRISE</p>
+                    <i data-lucide="sunrise" class="sm-icons"></i>
+                    <p class="value2" id="sunrise-time"></p>
+                </div>
+
+                <div class="detail-card2" id="sunset">
+                    <p>SUNSET</p>
+                    <i data-lucide="sunset" class="sm-icons"></i>
+                    <p class="value2" id="sunset-time"></p>
+                </div>
+
+                <div class="detail-card2" id="moonrise">
+                    <p>MOONRISE</p>
+                    <i data-lucide="moon-star" class="sm-icons"></i>
+                    <p class="value2" id="moonrise-time"></p>
+                </div>
+
+                <div class="detail-card2" id="moonset">
+                    <p>MOONSET</p>
+                    <i data-lucide="moon" class="sm-icons"></i>
+                    <p class="value2" id="moonset-time"></p>
+                </div>
+            </section>
+        </div>
+
+
+        <section class="forecast-panel">
+
+            <div class="forecast-navigation">
+                <!-- Today, Tomorrow, 10 Days and Monthly Cast -->
+            </div>
+
+            <div class="forecast-list">
+                <!-- Hourly forecast entries will go here -->
+            </div>
+
+        </section>
+
+    </main>
+    <script>lucide.createIcons();</script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

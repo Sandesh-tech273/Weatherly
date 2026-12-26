@@ -21,7 +21,7 @@
 
         <div class="search-container">
             <button>
-                <i data-lucide="locate"></i>
+                <i data-lucide="locate" id="current-location" onclick="current_location()"></i>
             </button>
             <input type="text" placeholder="Search Location" id="search-bar">
             <button id="search-button" onclick="location_search()">
@@ -30,7 +30,10 @@
         </div>
 
         <div class="light-icon">
-            <button><i data-lucide="sun" class="light"></i>Light</button>
+            <button id="theme-button" onclick="theme()">
+                <i data-lucide="sun"></i>
+                <span id="theme-label">Light</span>
+            </button>
         </div>
 
         <button id="notify"><i data-lucide="bell"></i></button>
@@ -62,7 +65,7 @@
 
             <section class="weather-details">
                 <div class="detail-card">
-                    Air Quality
+                    Air Quality (us-epa-index)
                     <p class="value" id="aqi"></p>
                 </div>
 

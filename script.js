@@ -48,6 +48,7 @@ function location_search() {
     let location = document.getElementById("search-bar").value.trim();
     getWeather(location);
     getAstronomy(location);
+    getForecast(location);
 }
 
 let weatherData = {
@@ -94,8 +95,8 @@ function weatherData_update() {
 function default_value(){
 getWeather("Kathmandu");
 }
-async function getWeather(location) {
 
+async function getWeather(location) {
     try {
         let response = await fetch(`https://api.weatherapi.com/v1/current.json?key=9e922689ffc9415184d91410262612&q=${location}&aqi=yes`);
         if (!response.ok) {
@@ -113,6 +114,7 @@ async function getWeather(location) {
         weatherData.humidity = `${data.current.humidity}%`;
         console.log(data);
         location_weatherDataUpdate();
+        getForecast(location);
     }
     catch (error) {
         console.log(error);
@@ -143,7 +145,46 @@ async function getAstronomy(locations) {
     }
 }
 
+
+async function getForecast(locations){
+    try {
+        let response = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=9e922689ffc9415184d91410262612&q=${locations}&days=3`);
+        if (!response.ok) {
+            throw new Error("An error occured.");
+        }
+        let data = await response.json();
+
+        let rainChance = [];
+        let maxWind = [];
+        let weather_condition=[];
+        let weather_icon = [];
+        // /*
+        let today_weather_icon = data.forecast.forecastday[0].day.condition.icon;
+        document.getElementById("weather0").src=`${today_weather_icon}`;
+        // */
+
+        for(let i=1;i<=2;i++){
+            rainChance[i] = data.forecast.forecastday[i].day.daily_chance_of_rain;
+            maxWind[i] = data.forecast.forecastday[i].day.maxwind_kph;
+            weather_condition[i] = data.forecast.forecastday[i].day.condition.text;
+            weather_icon[i] = data.forecast.forecastday[i].day.condition.icon;
+            Forecast_Update(rainChance[i],maxWind[i],weather_condition[i],weather_icon[i],i);
+        }
+
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
 function location_weatherDataUpdate() {
     locationUpdate();
     weatherData_update();
+}
+
+function Forecast_Update(rainChance,maxWind,weather_condition,weather_icon,i){
+    document.getElementById("rainchance" + [i]).innerText=`Rain Chance: ${rainChance}%`;
+    document.getElementById("max-wind" + [i]).innerText=`Max Wind: ${maxWind}%`;
+    document.getElementById("weather-condition" + [i]).innerText=`Sky Condition: ${weather_condition}`;
+    document.getElementById("weather" + [i]).src=`${weather_icon}`;
 }

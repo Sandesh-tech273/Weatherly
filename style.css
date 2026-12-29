@@ -45,6 +45,11 @@ body {
     flex-direction: column;
     min-height: 100vh;
 }
+main{
+    display: flex;
+    margin-left: 20px;
+    gap: 30px;
+}
 
 
 .navigation {
@@ -291,4 +296,41 @@ input::placeholder{
 #moonset {
     background-color: var(--moonset-color);
     color: var(--text-color);
+}
+
+
+.forecast-panel {
+    background-color: var(--card-color);
+    width: 450px;
+    height: 630px;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    color: var(--text-color);
+}
+
+.forecast-card {
+    background-color: var(--main-color);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    margin-top: 25px;
+    color: var(--text-color);
+}
+
+.forecast-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.forecast-info i,
+.forecast-info svg {
+    width: 80px;
+    height: 80px;
+}
+
+.forecast-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
 }

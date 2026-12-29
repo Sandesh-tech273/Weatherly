@@ -36,8 +36,6 @@
             </button>
         </div>
 
-        <button id="notify"><i data-lucide="bell"></i></button>
-        <button id="settings"><i data-lucide="settings"></i></button>
 
         <div class="divider"></div>
 
@@ -59,7 +57,7 @@
                 </div>
 
                 <div class="weather-icon">
-                    <i data-lucide="cloud-sun" id="weather-icon"></i>
+                    <img src="" id="weather0"></img>
                 </div>
             </section>
 
@@ -129,12 +127,46 @@
 
         <section class="forecast-panel">
 
-            <div class="forecast-navigation">
-                <!-- Today, Tomorrow, 10 Days and Monthly Cast -->
+            <h2>Upcoming Forecast</h2>
+
+            <div class="forecast-card">
+
+                <h3>Tomorrow</h3>
+
+                <div class="forecast-info">
+                        <img src="" alt="Weather condition" id="weather1">
+
+
+                    <div>
+                        <p id="sky"></p>
+                        <p id="temp"></p>
+                    </div>
+                </div>
+
+                <div class="forecast-details">
+                    <p id="rainchance1"></p>
+                    <p id="max-wind1"></p>
+                    <p id="weather-condition1">Sunny</p>
+
+                </div>
+
             </div>
 
-            <div class="forecast-list">
-                <!-- Hourly forecast entries will go here -->
+            <div class="forecast-card">
+
+                <h3>Day After Tomorrow</h3>
+
+                <div class="forecast-info">
+                    <img src="" alt="Weather condition" id="weather2">
+
+                </div>
+
+                <div class="forecast-details">
+                    <p id="rainchance2"></p>
+                    <p id="max-wind2"></p>
+                    <p id="weather-condition2">Sunny</p>
+                </div>
+
             </div>
 
         </section>
